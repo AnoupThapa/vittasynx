@@ -72,4 +72,7 @@ Do not mark a decision accepted until the owner has reviewed cost, security, ope
 - Decision: NUMERIC(19,4) in PostgreSQL, `decimal.Decimal` in Python, strings in JSON, string formatting in the browser. Floats are rejected at every boundary. Rounding ROUND_HALF_UP at explicit boundaries only.
 
 ### ADR-008: Hosting, database, storage, email, monitoring providers
-- Status: **Proposed — awaiting owner approval** (see infrastructure.md §Phase 3 provider evaluation)
+- Status: **Accepted for the test environment** (owner, 2026-11-27 and 2026-11-30); production provider still to be decided
+- Decision (test only, synthetic data): Render free web services (website + API), Supabase free PostgreSQL (Session pooler), Brevo free SMTP, database file storage. Setup: `docs/deployment/test-environment.md`, `render.yaml`, `deploy/sql/supabase-setup.sql`.
+- Consequences: cold starts after 15 idle minutes; database pauses after a week idle; no automatic backups, so no real data is allowed.
+- Review trigger: build complete and tested; the owner then chooses paid production hosting (principle 5).

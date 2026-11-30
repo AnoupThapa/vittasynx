@@ -19,6 +19,16 @@ class Settings(BaseSettings):
     session_absolute_hours: int = 12
     cookie_secure: bool = False  # must be True outside local development
 
+    # Database connection pool (keep small on free tiers with connection limits)
+    db_pool_size: int = 5
+    db_max_overflow: int = 5
+    # Restricted runtime role that `python -m app.cli grant-app-role` grants privileges to (deploy/sql/roles.sql)
+    app_db_role: str = "vittasynx_app"
+
+    # Registration allow-list for test environments: comma-separated emails and/or @domains.
+    # Empty = anyone may register.
+    registration_allowlist: str = ""
+
     # Login protection
     max_failed_logins: int = 10
     lockout_minutes: int = 15
@@ -66,6 +76,14 @@ class Settings(BaseSettings):
         if v not in allowed:
             raise ValueError(f"environment must be one of {sorted(allowed)}")
         return v
+
+    def registration_allowed(self, email: str) -> bool:
+        entries = [e.strip().lower() for e in self.registration_allowlist.split(",") if e.strip()]
+        if not entries:
+            return True
+        email = email.strip().lower()
+        domain = "@" + email.rsplit("@", 1)[-1]
+        return email in entries or domain in entries
 
     def validate_for_runtime(self) -> None:
         """Refuse unsafe configuration outside development/test."""

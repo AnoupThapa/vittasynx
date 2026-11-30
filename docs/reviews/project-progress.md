@@ -36,6 +36,12 @@ A phase is never marked COMPLETED merely because its documents exist.
 - CI pipeline added (PR #2). Hardening delivered (PR #3): 161 tests pass; E2E passes running as the restricted database role.
 - Manual invoice entry (PR #4) and demo organisation (PR #5) built; 177 backend tests and 13/13 E2E checks pass.
 
+
+### 2026-11-30
+- Owner instructed: merge PRs #1–#5. Merged in order with merge commits after CI passed on each; `main` (8d7d1e2) is identical to the tested branch and CI passed on `main`.
+- Branch protection could not be set from the agent session (GitHub API write blocked); owner to enable it in GitHub settings.
+- Owner chose Render + Supabase for free test hosting and Brevo for email. Deployment files and guide prepared (PR #6); full deployment rehearsed locally (Supabase-style roles, Render start sequence, restricted runtime role, E2E 13/13).
+
 ## Open items carried forward
 - Owner decisions: hosting providers and region, email provider, budget, RPO/RTO (ADR-008); confirm synchronous imports (ADR-004).
 - Before staging: rate limiting, MFA recovery codes, S3-compatible storage adapter, email provider adapter, split DB roles, external security review.
