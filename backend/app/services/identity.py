@@ -9,7 +9,7 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.core.errors import Conflict, Unauthorised, ValidationFailed
+from app.core.errors import Conflict, Forbidden, Unauthorised, ValidationFailed
 from app.core.security import (
     DUMMY_HASH,
     hash_password,
@@ -45,6 +45,8 @@ def register(db: Session, email: str, full_name: str, password: str) -> User:
         raise ValidationFailed(problem, code="weak_password")
     if not full_name.strip():
         raise ValidationFailed("Full name is required")
+    if not get_settings().registration_allowed(email):
+        raise Forbidden("Registration is limited to invited testers in this environment", code="registration_closed")
     if db.scalar(select(User).where(User.email == email)):
         raise Conflict("An account with this email already exists", code="email_taken")
     user = User(email=email, full_name=full_name.strip(), password_hash=hash_password(password))

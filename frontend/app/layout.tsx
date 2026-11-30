@@ -9,7 +9,14 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {process.env.NEXT_PUBLIC_VX_ENV_BANNER && (
+          <div role="status" style={{ background: "#7a2e0e", color: "#fff", textAlign: "center", padding: "6px 12px", fontSize: 13, fontWeight: 600 }}>
+            {process.env.NEXT_PUBLIC_VX_ENV_BANNER}
+          </div>
+        )}
+        {children}
+      </body>
     </html>
   );
 }

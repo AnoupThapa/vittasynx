@@ -1,0 +1,71 @@
+# Render Blueprint for the FREE TEST environment (synthetic data only).
+# Owner decision 2026-11-27: free hosting until completion and testing; paid hosting afterwards.
+# Secrets are marked `sync: false`: Render asks for them when the Blueprint is created; they are never in git.
+services:
+  - type: web
+    name: vittasynx-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Migrations run as the migration role, then the restricted runtime role gets its privileges.
+    startCommand: >-
+      alembic upgrade head &&
+      python -m app.cli grant-app-role &&
+      uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: VX_ENVIRONMENT
+        value: staging
+      - key: VX_COOKIE_SECURE
+        value: "true"
+      - key: VX_REQUIRE_MFA_FOR_PRIVILEGED
+        value: "true"
+      - key: VX_STORAGE_BACKEND
+        value: database        # Render free disks are ephemeral
+      - key: VX_EMAIL_BACKEND
+        value: smtp
+      - key: VX_SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: VX_SMTP_PORT
+        value: "587"
+      - key: VX_TRUST_FORWARDED_FOR
+        value: "true"
+      - key: VX_DB_POOL_SIZE
+        value: "3"
+      - key: VX_DB_MAX_OVERFLOW
+        value: "2"
+      - key: VX_APP_BASE_URL
+        value: https://vittasynx-web.onrender.com   # change if Render assigns a different web URL
+      - key: VX_DATABASE_URL            # Supabase pooler URL for vittasynx_app
+        sync: false
+      - key: VX_MIGRATION_DATABASE_URL  # Supabase pooler URL for vittasynx_migrator
+        sync: false
+      - key: VX_SMTP_USERNAME           # Brevo SMTP login
+        sync: false
+      - key: VX_SMTP_PASSWORD           # Brevo SMTP key
+        sync: false
+      - key: VX_EMAIL_FROM              # e.g. Vittasynx Test <a-verified-sender@your-domain>
+        sync: false
+      - key: VX_REGISTRATION_ALLOWLIST  # e.g. you@example.com,@evezone.com.au
+        sync: false
+
+  - type: web
+    name: vittasynx-web
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npx next build
+    startCommand: npx next start -p $PORT
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: VX_API_URL                 # the API service's public URL
+        value: https://vittasynx-api.onrender.com
+      - key: NEXT_PUBLIC_VX_ENV_BANNER
+        value: "Test environment: synthetic data only. Do not enter real customer information."

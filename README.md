@@ -97,5 +97,8 @@ python e2e/smoke_test.py                # needs both servers running; backend wi
 
 Never commit secrets. `.env` is git-ignored; `.env.example` holds placeholders only.
 
+## Free test environment
+Render + Supabase + Brevo, synthetic data only: step-by-step guide in `docs/deployment/test-environment.md`.
+
 ## Definition of done
 A feature is complete only when its acceptance criteria, automated tests, security checks and relevant documentation are complete. Financial features must include calculation examples and edge-case tests.
