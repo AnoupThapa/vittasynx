@@ -12,7 +12,11 @@ target_metadata = Base.metadata
 
 
 def _url() -> str:
-    return os.environ.get("VX_MIGRATION_DATABASE_URL") or get_settings().database_url
+    url = os.environ.get("VX_MIGRATION_DATABASE_URL") or get_settings().database_url
+    if get_settings().environment in {"staging", "production"} and ("@localhost" in url or "@127.0.0.1" in url):
+        raise RuntimeError("VX_MIGRATION_DATABASE_URL / VX_DATABASE_URL are not set: refusing to migrate a local "
+                           "database in staging/production. Set both connection links on the API service.")
+    return url
 
 
 def run_migrations_offline() -> None:
