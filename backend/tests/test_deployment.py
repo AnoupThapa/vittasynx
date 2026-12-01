@@ -57,3 +57,14 @@ def test_grant_app_role_rejects_unsafe_role_name(settings_override):
 
     settings_override(app_db_role="x; DROP TABLE invoices")
     assert grant_app_role() == 2
+
+
+def test_staging_refuses_missing_database_url():
+    import pytest
+
+    from app.config import Settings
+
+    s = Settings(_env_file=None, environment="staging", cookie_secure=True, email_backend="smtp", smtp_host="smtp.x",
+                 database_url="postgresql+psycopg://vittasynx:x@localhost:5432/vittasynx")
+    with pytest.raises(RuntimeError, match="VX_DATABASE_URL is not set"):
+        s.validate_for_runtime()
