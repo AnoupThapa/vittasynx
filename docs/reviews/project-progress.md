@@ -42,6 +42,12 @@ A phase is never marked COMPLETED merely because its documents exist.
 - Branch protection could not be set from the agent session (GitHub API write blocked); owner to enable it in GitHub settings.
 - Owner chose Render + Supabase for free test hosting and Brevo for email. Deployment files and guide prepared (PR #6); full deployment rehearsed locally (Supabase-style roles, Render start sequence, restricted runtime role, E2E 13/13).
 
+### 2026-12-01
+- Free test environment live: web https://vittasynx-web-gai6.onrender.com, API https://vittasynx-api-gai6.onrender.com (Render, Singapore), Supabase `vittasynx-test` (ap-southeast-2). Migrations to 0005 applied by `vittasynx_migrator`; 21 tables, forced RLS on 11 tenant tables; app connects as `vittasynx_app`.
+- First deploys failed: database links not set, then a password containing `@` broke the link. Owner rotated the database passwords to letters and digits. PR #8 makes staging/production fail fast with a clear message when the link is missing.
+- Two-factor setup now shows a QR code (owner request). Dependency `qrcode.react` 4.2.0 (ISC, no runtime dependencies): renders locally, so the TOTP secret is not sent to any third-party QR service.
+- Next: owner signs up, verifies email, enables two-factor; then live checks of demo org, import and reports.
+
 ## Open items carried forward
 - Owner decisions: hosting providers and region, email provider, budget, RPO/RTO (ADR-008); confirm synchronous imports (ADR-004).
 - Before staging: rate limiting, MFA recovery codes, S3-compatible storage adapter, email provider adapter, split DB roles, external security review.
