@@ -6,6 +6,7 @@ services:
     name: vittasynx-api
     runtime: python
     plan: free
+    region: singapore   # closest Render region to the Supabase Sydney database
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     # Migrations run as the migration role, then the restricted runtime role gets its privileges.
@@ -56,6 +57,7 @@ services:
     name: vittasynx-web
     runtime: node
     plan: free
+    region: singapore
     rootDir: frontend
     buildCommand: npm ci && npx next build
     startCommand: npx next start -p $PORT
