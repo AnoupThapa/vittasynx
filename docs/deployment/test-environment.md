@@ -44,7 +44,7 @@ Make two long random passwords, **letters and numbers only** (symbols break conn
    | `VX_EMAIL_FROM` | `Vittasynx Test <the-sender-you-verified>` |
    | `VX_REGISTRATION_ALLOWLIST` | Who may sign up, e.g. `you@example.com,@evezone.com.au` |
 4. Click **Apply** and wait for both services to show **Live** (first build about 5–10 minutes).
-5. If Render gave the services different web addresses than `vittasynx-api.onrender.com` / `vittasynx-web.onrender.com`, update `VX_APP_BASE_URL` (API service) and `VX_API_URL` (web service) to the real addresses, then **Manual Deploy → Deploy latest commit** on the web service.
+5. If Render gave the services different web addresses than `vittasynx-api-gai6.onrender.com` / `vittasynx-web-gai6.onrender.com`, update `VX_APP_BASE_URL` (API service) and `VX_API_URL` (web service) to the real addresses, then **Manual Deploy → Deploy latest commit** on the web service.
 
 ## D. Hand over
 Send Claude the website address. Claude then checks that it loads, that sign-up, email verification, two-factor setup, the demo organisation and an import all work, and records the result in `docs/reviews/`.

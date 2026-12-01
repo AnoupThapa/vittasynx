@@ -39,7 +39,7 @@ services:
       - key: VX_DB_MAX_OVERFLOW
         value: "2"
       - key: VX_APP_BASE_URL
-        value: https://vittasynx-web.onrender.com   # change if Render assigns a different web URL
+        value: https://vittasynx-web-gai6.onrender.com   # change if Render assigns a different web URL
       - key: VX_DATABASE_URL            # Supabase pooler URL for vittasynx_app
         sync: false
       - key: VX_MIGRATION_DATABASE_URL  # Supabase pooler URL for vittasynx_migrator
@@ -68,6 +68,6 @@ services:
       - key: NEXT_TELEMETRY_DISABLED
         value: "1"
       - key: VX_API_URL                 # the API service's public URL
-        value: https://vittasynx-api.onrender.com
+        value: https://vittasynx-api-gai6.onrender.com
       - key: NEXT_PUBLIC_VX_ENV_BANNER
         value: "Test environment: synthetic data only. Do not enter real customer information."

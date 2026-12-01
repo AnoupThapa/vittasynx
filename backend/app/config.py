@@ -94,6 +94,9 @@ class Settings(BaseSettings):
                 raise RuntimeError("dev_outbox email backend is not allowed in staging/production")
             if self.email_backend == "smtp" and not self.smtp_host:
                 raise RuntimeError("VX_SMTP_HOST is required when VX_EMAIL_BACKEND=smtp")
+            if not self.database_url or "@localhost" in self.database_url or "@127.0.0.1" in self.database_url:
+                raise RuntimeError("VX_DATABASE_URL is not set (or points at localhost) in staging/production; "
+                                   "set it to the hosted database connection link")
             if "devpassword" in self.database_url:
                 raise RuntimeError("Development database credentials are not allowed in staging/production")
 
