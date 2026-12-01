@@ -7,7 +7,7 @@
 ## Free-plan limits to expect
 | Service | Limit |
 |---|---|
-| Render (website + API) | Sleeps after 15 minutes idle; the first visit afterwards takes about a minute. Disk is wiped on restart (Vittasynx stores files in the database, so nothing is lost). 750 free hours per month across both services. |
+| Render (website + API, Singapore region) | Sleeps after 15 minutes idle; the first visit afterwards takes about a minute. Disk is wiped on restart (Vittasynx stores files in the database, so nothing is lost). 750 free hours per month across both services. |
 | Supabase (database) | 500 MB; paused after 1 week without activity (open the dashboard to wake it); **no automatic backups**. |
 | Brevo (email) | Free plan daily sending limit; enough for testing. |
 
@@ -19,7 +19,7 @@ Make two long random passwords, **letters and numbers only** (symbols break conn
 ## A. Supabase: the database (about 10 minutes)
 1. Sign up at supabase.com (free) and click **New project**.
    - Name: `vittasynx-test`. Region: **Sydney** (or Singapore). Set a database password and keep it safe; Vittasynx doesn't use it.
-2. When the project is ready, open **SQL Editor**, paste the whole of `deploy/sql/supabase-setup.sql` from the repository, replace the two `REPLACE_WITH_…` placeholders with `MIGRATOR_PW` and `APP_PW`, and click **Run**. The result must show two rows with `false | false`.
+2. Part 1 of `deploy/sql/supabase-setup.sql` (roles, Data API lockdown) contains no secrets and can be run by Claude through the Supabase connector. Then open **SQL Editor** and run Part 2 yourself: the two `ALTER ROLE … PASSWORD` lines with `MIGRATOR_PW` and `APP_PW` in place of the placeholders. The final check must show two rows with `false | false | true`.
 3. Click **Connect** (top of the project page) and choose **Session pooler**. Note the **host** (looks like `aws-0-ap-southeast-2.pooler.supabase.com`) and your **project ref** (the code in the username after `postgres.`).
 4. Write out two connection links (replace the `<…>` parts):
    - Migration link: `postgresql+psycopg://vittasynx_migrator.<project-ref>:<MIGRATOR_PW>@<host>:5432/postgres`
