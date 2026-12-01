@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import { apiGet, apiSend } from "@/lib/api";
 import { AuthCard, ErrorNotice, Loading, Notice, useAction, useLoad } from "@/components/ui";
@@ -36,7 +37,12 @@ export default function Security() {
         </>
       ) : (
         <form onSubmit={async (e) => { e.preventDefault(); const r = await run(() => apiSend("POST", "/auth/mfa/enable", { code })); if (r) { setEnabled(true); setCodes(r.recovery_codes); } }}>
-          <p>1. In your authenticator app, add an account using this setup key:</p>
+          <p>1. Scan this QR code with your authenticator app:</p>
+          {/* Drawn locally in the browser: the secret is never sent to a third-party QR service. */}
+          <div style={{ display: "flex", justifyContent: "center", padding: 12, background: "#fff", borderRadius: 6 }}>
+            <QRCodeSVG value={setup.otpauth_uri} size={184} level="M" marginSize={2} title="Authenticator setup QR code" data-testid="mfa-qr" />
+          </div>
+          <p className="small muted">Can't scan? Enter this setup key in the app instead:</p>
           <p className="mono" style={{ wordBreak: "break-all", background: "var(--bg)", padding: 8, borderRadius: 6 }}>{setup.secret}</p>
           <p className="small"><a href={setup.otpauth_uri}>Open in an authenticator app on this device</a></p>
           <div className="field"><label htmlFor="code">2. Enter the 6-digit code it shows</label>

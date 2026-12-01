@@ -187,6 +187,16 @@ def main() -> int:
         expect(page.get_by_text("Ageing buckets do not reconcile")).to_have_count(0)
         shot("11-demo-dashboard")
         ok("demo organisation opened with labelled synthetic data, separate from the real organisation")
+
+        # 12. Two-factor setup offers a scannable QR code as well as the typed setup key
+        page.goto(f"{BASE}/security")
+        page.get_by_role("button", name="Start setup").click()
+        qr = page.get_by_test_id("mfa-qr")
+        expect(qr).to_be_visible()
+        assert qr.evaluate("el => el.tagName.toLowerCase()") == "svg"
+        expect(page.get_by_text("Can't scan? Enter this setup key")).to_be_visible()
+        shot("12-mfa-qr")
+        ok("two-factor setup shows a QR code (drawn locally) and the setup key")
         browser.close()
 
     print(f"\nE2E smoke test passed: {len(checks)} checks")
